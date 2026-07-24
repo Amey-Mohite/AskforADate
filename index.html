@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Will you go on a date with me? ❤️</title>
+<meta name="description" content="A little question, asked properly." />
+<meta name="theme-color" content="#FFF4F6" />
+<meta property="og:title" content="I have something to ask you ❤️" />
+<meta property="og:description" content="Will you go on a date with me?" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>" />
+</head>
+<body>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="hearts" aria-hidden="true"></div>
+
+<button id="music" class="music" type="button" aria-pressed="false" title="Play music">
+  <span class="music__icon" aria-hidden="true"></span>
+  <span class="music__label">Music off</span>
+</button>
+
+<!-- ─────────────────────────  THE ASK  ───────────────────────── -->
+<section id="hero" class="screen hero">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <p class="note reveal" style="--d:.1s">for my favourite person</p>
+    <h1 class="hero__ask reveal" style="--d:.3s" data-tpl>Hey {her} <span class="beat">❤️</span>, I have something special to ask you…</h1>
+    <p class="hero__question reveal" style="--d:.9s">Will you go on a date with me?</p>
+
+    <div class="hero__buttons reveal" style="--d:1.3s">
+      <button id="yes" class="btn btn--yes" type="button">💖 Yes</button>
+      <button id="no" class="btn btn--no" type="button" aria-label="No (good luck clicking this)">🙈 No</button>
+    </div>
+    <p id="taunt" class="note note--taunt" aria-live="polite"></p>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"></div>
+</section>
+
+<!-- ─────────────────────────  THE PLAN  ───────────────────────── -->
+<main id="journey" class="journey" hidden>
+
+  <section id="planner" class="section">
+    <header class="section__head">
+      <p class="note">step one</p>
+      <h2 class="h2">Yay! Let's plan our perfect date together ❤️</h2>
+      <p class="lede" data-tpl>Pick whatever you feel like, {her}. There are no wrong answers — I already got the answer I wanted.</p>
+    </header>
+
+    <!-- what -->
+    <div class="card" data-step="what">
+      <h3 class="h3"><span class="h3__icon">✨</span> What do you want to do?</h3>
+      <div class="options options--grid" id="activity" role="radiogroup" aria-label="What do you want to do?"></div>
+    </div>
+
+    <!-- where to eat -->
+    <div class="card" id="card-food" hidden>
+      <h3 class="h3"><span class="h3__icon">🍕</span> Where do you want to go?</h3>
+      <p class="card__hint">Tap to choose. The little arrow opens their menu in a new tab.</p>
+      <div class="options options--list" id="restaurants" role="radiogroup" aria-label="Where do you want to go?"></div>
+    </div>
+
+    <!-- cinema -->
+    <div class="card" id="card-cinema" hidden>
+      <h3 class="h3"><span class="h3__icon">🎬</span> Where are we watching?</h3>
+      <div class="options options--list" id="cinemas" role="radiogroup" aria-label="Where are we watching?"></div>
+    </div>
+
+    <!-- takeaway -->
+    <div class="card" id="card-takeaway" hidden>
+      <h3 class="h3"><span class="h3__icon">🛵</span> What are we ordering in?</h3>
+      <div class="options options--grid options--small" id="takeaway" role="radiogroup" aria-label="What are we ordering in?"></div>
+    </div>
+
+    <!-- date + time -->
+    <div class="card card--split">
+      <div class="split">
+        <h3 class="h3"><span class="h3__icon">📅</span> The date</h3>
+        <div class="cal" id="calendar">
+          <div class="cal__bar">
+            <p class="cal__month" id="cal-month" aria-live="polite"></p>
+          </div>
+          <div class="cal__dow" aria-hidden="true"><i>M</i><i>T</i><i>W</i><i>T</i><i>F</i><i>S</i><i>S</i></div>
+          <div class="cal__grid" id="cal-grid" role="grid" aria-label="The date"></div>
+        </div>
+        <p class="note note--inline">Tonight. It's the only date on offer.</p>
+      </div>
+      <div class="split">
+        <h3 class="h3"><span class="h3__icon">⏰</span> Pick a time</h3>
+        <div class="options options--times" id="times" role="radiogroup" aria-label="Pick a time"></div>
+      </div>
+    </div>
+
+    <!-- message -->
+    <div class="card">
+      <h3 class="h3"><span class="h3__icon">💌</span> Anything you'd like to tell me?</h3>
+      <textarea id="message" class="field" rows="3" maxlength="400" placeholder="Write me something. I'll read it a hundred times."></textarea>
+      <p class="field__count"><span id="count">0</span>/400</p>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────  LOVE METER  ───────────────────────── -->
+  <section id="meter" class="section section--tight">
+    <header class="section__head">
+      <p class="note">the science bit</p>
+      <h2 class="h2">Compatibility meter</h2>
+    </header>
+    <div class="card card--meter">
+      <div class="meter">
+        <div class="meter__heart">
+          <div class="meter__fill" id="meter-fill"></div>
+          <span class="meter__pct" id="meter-pct">0%</span>
+        </div>
+        <div class="meter__side">
+          <div class="meter__bar"><i id="meter-bar"></i></div>
+          <p class="meter__status" id="meter-status" aria-live="polite">Calculating…</p>
+          <ul class="meter__list" id="meter-list"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────  MEMORIES  ───────────────────────── -->
+  <section id="memories" class="section">
+    <header class="section__head">
+      <p class="note">exhibit a, b and c</p>
+      <h2 class="h2">A few of my favourite frames</h2>
+      <p class="lede">Evidence that this has always been a good idea.</p>
+    </header>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <!-- ─────────────────────────  COUNTDOWN  ───────────────────────── -->
+  <section id="countdown" class="section section--tight">
+    <header class="section__head">
+      <p class="note">not that I'm counting</p>
+      <h2 class="h2">Counting down until our date…</h2>
+    </header>
+    <div class="card card--count">
+      <div class="clock" id="clock">
+        <div class="clock__unit"><b id="cd-d">00</b><span>days</span></div>
+        <div class="clock__unit"><b id="cd-h">00</b><span>hours</span></div>
+        <div class="clock__unit"><b id="cd-m">00</b><span>minutes</span></div>
+        <div class="clock__unit"><b id="cd-s">00</b><span>seconds</span></div>
+      </div>
+      <p class="clock__when" id="cd-when">Pick a date and I'll start the clock.</p>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────  CONFIRM  ───────────────────────── -->
+  <section id="confirm" class="section section--confirm">
+    <div class="card card--summary">
+      <p class="note">our plan, so far</p>
+      <ul class="summary" id="summary"></ul>
+      <button id="confirm-btn" class="btn btn--yes btn--wide" type="button">Confirm our date ❤️</button>
+      <p class="note note--inline" id="confirm-hint">Finish the plan above and this button lights up.</p>
+    </div>
+  </section>
+</main>
+
+<!-- ─────────────────────────  FINALE  ───────────────────────── -->
+<div id="finale" class="finale" hidden>
+  <div class="finale__inner">
+    <p class="note reveal" style="--d:.2s">❤️ It's official</p>
+    <h2 class="finale__title reveal" style="--d:.4s">Yes… It's a Date! 💍❤️</h2>
+
+    <div class="locket reveal" style="--d:.7s" aria-hidden="true">
+      <svg viewBox="0 0 200 180" class="locket__svg">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FF9BB6"/><stop offset="60%" stop-color="#F0567F"/><stop offset="100%" stop-color="#C81E4A"/>
+          </linearGradient>
+        </defs>
+        <path class="locket__path" d="M100 165S12 108 12 58C12 28 34 10 58 10c18 0 34 10 42 26 8-16 24-26 42-26 24 0 46 18 46 48 0 50-88 107-88 107z" fill="url(#lg)"/>
+      </svg>
+      <div class="locket__initials"><b id="ini-me">A</b><i>❤</i><b id="ini-her">A</b></div>
+    </div>
+
+    <p class="finale__copy reveal" style="--d:1s" data-tpl>I can't wait to spend this special day with you, {her}. Thank you for saying <em>yes</em>. I promise it'll be full of laughter, happiness, and unforgettable memories.</p>
+
+    <ul class="ticket reveal" id="ticket" style="--d:1.2s"></ul>
+
+    <p class="sent" id="sent" aria-live="polite" hidden></p>
+    <button id="share" class="btn btn--ghost reveal" style="--d:1.3s" type="button" hidden>📩 Send Amey the details</button>
+
+    <button id="cant-wait" class="btn btn--yes btn--wide reveal" style="--d:1.4s" type="button">I Can't Wait ❤️</button>
+    <p class="finale__soon" id="soon" hidden>See you soon, my love! ❤️</p>
+  </div>
+</div>
+
+<!-- Names, initials and photo captions live here and are git-ignored.
+     Missing? The page falls back to neutral placeholders. See personal.example.js -->
+<script src="personal.js" onerror="void 0"></script>
+<script src="app.js"></script>
+</body>
+</html>

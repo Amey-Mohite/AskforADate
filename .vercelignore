@@ -1,0 +1,12 @@
+# Vercel falls back to .gitignore when this file is absent — which would strip
+# personal.js and the photos out of the deployment. This file overrides that:
+# everything the live site needs gets uploaded, only genuine junk is excluded.
+
+.git
+node_modules
+.env
+.env.local
+.claude
+README.md
+personal.example.js
+photos/README.txt

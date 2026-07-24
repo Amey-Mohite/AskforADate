@@ -1,0 +1,16 @@
+# Secrets
+.env
+.env.local
+.vercel
+
+# Personal — names, initials, contact details, photo captions
+personal.js
+
+# Personal — the photos themselves
+photos/*
+!photos/README.txt
+
+# Local working notes
+.claude
+
+node_modules
